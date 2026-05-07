@@ -1,0 +1,75 @@
+```html id="n7q2v5"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slow Moving Love Heart</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+#heart{
+    position:relative;
+    width:600px;
+    height:600px;
+}
+
+.word{
+    position:absolute;
+    color:#ff4da6;
+    font-size:20px;
+    font-weight:bold;
+    text-shadow:0 0 10px white, 0 0 20px #ff4da6;
+    white-space:nowrap;
+    transform:translate(-50%, -50%);
+}
+</style>
+</head>
+<body>
+
+<div id="heart"></div>
+
+<script>
+const container = document.getElementById("heart");
+const total = 60;
+const words = [];
+
+for(let i=0;i<total;i++){
+    let div = document.createElement("div");
+    div.className = "word";
+    div.innerText = "I LOVE YOU";
+    container.appendChild(div);
+    words.push(div);
+}
+
+function animate(){
+    let time = Date.now() * 0.0005; /* slower speed */
+
+    for(let i=0;i<total;i++){
+        let t = (i / total) * Math.PI * 2 + time;
+
+        let x = 16 * Math.pow(Math.sin(t),3);
+        let y = 13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t);
+
+        words[i].style.left = (300 + x * 18) + "px";
+        words[i].style.top  = (300 - y * 18) + "px";
+    }
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
+```
